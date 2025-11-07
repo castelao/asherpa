@@ -87,7 +87,7 @@ async fn get<P: AsRef<Path>>(artifact: &Artifact, filename: P) -> Result<Resourc
 
 // Maybe we should target on having one single public function that
 // downloads a list of files asyncronously and return when all is done.
-pub fn download(artifacts: Vec<Artifact>) -> Result<String, Error> {
+pub fn download<A: IntoIterator<Item = Artifact>>(artifact: A) -> Result<String, Error> {
     let path = dirs::cache_dir().unwrap();
     //path.push(filename);
     //dbg!(reqwest::Url::parse(url).unwrap().to_file_path());
@@ -95,7 +95,7 @@ pub fn download(artifacts: Vec<Artifact>) -> Result<String, Error> {
 
     // Download all artifacts asyncronously
     let tasks: Vec<_> = artifacts
-        .iter()
+        .into_iter()
         .map(|a| {
             let mut p = path.clone();
             p.push(a.filename.as_ref().unwrap());
