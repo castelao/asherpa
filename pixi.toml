@@ -9,5 +9,5 @@ platforms = ["linux-64", "osx-arm64"]
 [tasks]
 
 [dependencies]
-rust = ">=1.90.0,<1.91"
+rust = ">=1.100.1,<1.101"
 compilers = ">=1.11.0,<2"
