@@ -1,4 +1,4 @@
-[project]
+[workspace]
 name = "asherpa"
 version = "0.0.1"
 description = "Asynchronous download of support data"
